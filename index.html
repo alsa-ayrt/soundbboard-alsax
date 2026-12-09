@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#15130f" />
+    <title>Estalos — SFX para Owlbear Rodeo</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">♫</div>
+        <div><p class="eyebrow">OWLBEAR RODEO</p><h1>Estalos</h1></div>
+        <span class="live-dot" title="Conectado à sala"></span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">PAINEL DE EFEITOS</p>
+          <h2>Um clique.<br /><span>Todo mundo ouve.</span></h2>
+          <p class="hint">Adicione um link compartilhado do Dropbox. Seus efeitos ficam disponíveis para a sala.</p>
+        </section>
+
+        <form id="sound-form" class="add-form">
+          <label for="sound-name">Nome do efeito</label>
+          <input id="sound-name" name="name" maxlength="48" placeholder="Ex.: Porta rangendo" required />
+          <label for="sound-url">Link compartilhado do Dropbox</label>
+          <div class="url-row">
+            <input id="sound-url" name="url" type="url" placeholder="https://www.dropbox.com/..." required />
+            <button class="add-button" type="submit" aria-label="Adicionar efeito">+</button>
+          </div>
+          <p class="form-note">No Dropbox, configure o link como “qualquer pessoa com o link”.</p>
+        </form>
+
+        <section class="sounds-section">
+          <div class="section-heading"><h3>Na sala</h3><span id="sound-count" class="count">0</span></div>
+          <div id="sound-list" class="sound-list"></div>
+          <div id="empty-state" class="empty-state">
+            <span class="empty-icon">〰</span>
+            <p>Nenhum efeito por aqui ainda.</p>
+            <span>Adicione seu primeiro som acima.</span>
+          </div>
+        </section>
+
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </main>
+      <footer><span class="footer-spark">✳</span> Toque os efeitos sem interromper a música.</footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

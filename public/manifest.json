@@ -1,0 +1,17 @@
+{
+  "name": "Estalos — SFX",
+  "version": "1.0.0",
+  "manifest_version": 1,
+  "description": "Uma biblioteca simples de efeitos sonoros compartilhados na sala.",
+  "action": {
+    "title": "Estalos",
+    "icon": "/icon.svg",
+    "popover": "/",
+    "width": 360,
+    "height": 620
+  },
+  "background_url": "/background.html",
+  "permissions": [
+    { "name": "autoplay", "reason": "Permitir que os efeitos disparados pelo anfitrião toquem para os jogadores." }
+  ]
+}
