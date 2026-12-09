@@ -10,6 +10,7 @@ const count = document.querySelector("#sound-count");
 const status = document.querySelector("#status");
 let sounds = [];
 let ready = false;
+let isGM = false;
 
 function toPlayableDropboxUrl(value) {
   const url = new URL(value.trim());
@@ -51,7 +52,9 @@ function render() {
     play.title = `Tocar ${sound.name} para a sala`;
     play.setAttribute("aria-label", `Tocar ${sound.name} para a sala`);
     play.innerHTML = '<span aria-hidden="true">▶</span>';
+    play.hidden = !isGM;
     play.addEventListener("click", async () => {
+      if (!isGM) return;
       play.disabled = true;
       try {
         await OBR.broadcast.sendMessage(CHANNEL, { type: "play", url: sound.url, id: crypto.randomUUID() }, { destination: "ALL" });
@@ -68,13 +71,17 @@ function render() {
     remove.title = `Remover ${sound.name}`;
     remove.setAttribute("aria-label", `Remover ${sound.name}`);
     remove.textContent = "×";
-    remove.addEventListener("click", () => saveSounds(sounds.filter((item) => item.id !== sound.id)));
+    remove.hidden = !isGM;
+    remove.addEventListener("click", () => {
+      if (isGM) void saveSounds(sounds.filter((item) => item.id !== sound.id));
+    });
     row.append(icon, name, play, remove);
     list.append(row);
   }
 }
 
 async function saveSounds(next) {
+  if (!isGM) return;
   sounds = next;
   render();
   if (ready) await OBR.room.setMetadata({ [ROOM_KEY]: sounds });
@@ -82,6 +89,7 @@ async function saveSounds(next) {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!isGM) return;
   const data = new FormData(form);
   try {
     const url = toPlayableDropboxUrl(String(data.get("url")));
@@ -97,6 +105,11 @@ form.addEventListener("submit", async (event) => {
 
 OBR.onReady(async () => {
   ready = true;
+  isGM = (await OBR.player.getRole()) === "GM";
+  form.hidden = !isGM;
+  if (!isGM) {
+    document.querySelector(".intro .hint").textContent = "Apenas o mestre pode adicionar e disparar efeitos. Os sons da sala aparecem abaixo.";
+  }
   const metadata = await OBR.room.getMetadata();
   sounds = Array.isArray(metadata[ROOM_KEY]) ? metadata[ROOM_KEY] : [];
   render();
