@@ -4,6 +4,8 @@ import "./style.css";
 const CHANNEL = "com.codex.estalos.sfx";
 const ROOM_KEY = "com.codex.estalos";
 const form = document.querySelector("#sound-form");
+const gmView = document.querySelector("#gm-view");
+const playerView = document.querySelector("#player-view");
 const list = document.querySelector("#sound-list");
 const empty = document.querySelector("#empty-state");
 const count = document.querySelector("#sound-count");
@@ -106,16 +108,16 @@ form.addEventListener("submit", async (event) => {
 OBR.onReady(async () => {
   ready = true;
   isGM = (await OBR.player.getRole()) === "GM";
-  form.hidden = !isGM;
-  if (!isGM) {
-    document.querySelector(".intro .hint").textContent = "Apenas o mestre pode adicionar e disparar efeitos. Os sons da sala aparecem abaixo.";
-  }
-  const metadata = await OBR.room.getMetadata();
-  sounds = Array.isArray(metadata[ROOM_KEY]) ? metadata[ROOM_KEY] : [];
-  render();
-  OBR.room.onMetadataChange((next) => {
-    const roomSounds = next[ROOM_KEY];
-    sounds = Array.isArray(roomSounds) ? roomSounds : [];
+  gmView.hidden = !isGM;
+  playerView.hidden = isGM;
+  if (isGM) {
+    const metadata = await OBR.room.getMetadata();
+    sounds = Array.isArray(metadata[ROOM_KEY]) ? metadata[ROOM_KEY] : [];
     render();
-  });
+    OBR.room.onMetadataChange((next) => {
+      const roomSounds = next[ROOM_KEY];
+      sounds = Array.isArray(roomSounds) ? roomSounds : [];
+      render();
+    });
+  }
 });

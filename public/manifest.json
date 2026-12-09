@@ -1,11 +1,11 @@
 {
   "name": "Estalos — SFX",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "manifest_version": 1,
   "description": "Uma biblioteca simples de efeitos sonoros compartilhados na sala.",
   "action": {
     "title": "Estalos",
-    "icon": "/icon-v3.svg",
+    "icon": "/icon-note.svg",
     "popover": "/",
     "width": 360,
     "height": 620
