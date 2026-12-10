@@ -17,6 +17,8 @@ Importe este repositório na Vercel. O comando de build é `npm run build` e a p
 
 No Dropbox, crie um link compartilhado acessível a qualquer pessoa com o link. Abra a ação **Estalos** no Owlbear, informe um nome e cole o link. A lista é compartilhada na sala; somente o mestre vê e gerencia os efeitos e pode usar o botão ▶ para tocar para todos os participantes conectados que têm a extensão habilitada. Os jogadores veem apenas “Soundboard do mestre”.
 
+O mestre também pode ajustar o volume no próprio dispositivo e usar **Parar todos** para interromper os efeitos que estiverem tocando na sala. O slider é individual: cada participante regula os efeitos somente no próprio dispositivo, e a preferência fica salva naquele navegador.
+
 O áudio é carregado diretamente do Dropbox pelo navegador de cada participante. A extensão usa metadados da sala para a lista e o broadcast do Owlbear para disparos; não há servidor de áudio próprio.
 
 ## Limitações

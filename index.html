@@ -33,6 +33,15 @@
           <p class="form-note">No Dropbox, configure o link como “qualquer pessoa com o link”.</p>
         </form>
 
+        <section class="audio-controls" aria-label="Controles de áudio">
+          <div class="volume-control">
+            <label for="master-volume">Volume neste dispositivo</label>
+            <output id="volume-value" for="master-volume">80%</output>
+            <input id="master-volume" type="range" min="0" max="100" value="80" />
+          </div>
+          <button id="stop-all" class="stop-button" type="button"><span aria-hidden="true">■</span> Parar todos</button>
+        </section>
+
         <section class="sounds-section">
           <div class="section-heading"><h3>Na sala</h3><span id="sound-count" class="count">0</span></div>
           <div id="sound-list" class="sound-list"></div>
@@ -47,7 +56,16 @@
       </main>
       <footer><span class="footer-spark">✳</span> Toque os efeitos sem interromper a música.</footer>
       </div>
-      <div id="player-view" hidden><h1>Soundboard do mestre</h1></div>
+      <div id="player-view" hidden>
+        <h1>Soundboard do mestre</h1>
+        <section class="player-audio-controls" aria-label="Volume dos efeitos neste dispositivo">
+          <div class="volume-control">
+            <label for="player-volume">Volume dos efeitos</label>
+            <output id="player-volume-value" for="player-volume">80%</output>
+            <input id="player-volume" type="range" min="0" max="100" value="80" />
+          </div>
+        </section>
+      </div>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>

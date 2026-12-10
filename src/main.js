@@ -3,9 +3,15 @@ import "./style.css";
 
 const CHANNEL = "com.codex.estalos.sfx";
 const ROOM_KEY = "com.codex.estalos";
+const LOCAL_VOLUME_KEY = "com.codex.estalos.local-volume";
 const form = document.querySelector("#sound-form");
 const gmView = document.querySelector("#gm-view");
 const playerView = document.querySelector("#player-view");
+const volumeSlider = document.querySelector("#master-volume");
+const volumeValue = document.querySelector("#volume-value");
+const playerVolumeSlider = document.querySelector("#player-volume");
+const playerVolumeValue = document.querySelector("#player-volume-value");
+const stopAllButton = document.querySelector("#stop-all");
 const list = document.querySelector("#sound-list");
 const empty = document.querySelector("#empty-state");
 const count = document.querySelector("#sound-count");
@@ -102,6 +108,36 @@ form.addEventListener("submit", async (event) => {
     say("Efeito adicionado à lista da sala.");
   } catch (error) {
     say(error instanceof TypeError ? "Cole um link válido do Dropbox." : error.message, true);
+  }
+});
+
+function storedLocalVolume() {
+  const storedValue = localStorage.getItem(LOCAL_VOLUME_KEY);
+  const stored = Number(storedValue);
+  return storedValue !== null && Number.isFinite(stored)
+    ? Math.max(0, Math.min(1, stored))
+    : 0.8;
+}
+
+function configureLocalVolume(slider, output) {
+  slider.value = String(Math.round(storedLocalVolume() * 100));
+  output.value = `${slider.value}%`;
+  slider.addEventListener("input", () => {
+    output.value = `${slider.value}%`;
+    localStorage.setItem(LOCAL_VOLUME_KEY, String(Number(slider.value) / 100));
+  });
+}
+
+configureLocalVolume(volumeSlider, volumeValue);
+configureLocalVolume(playerVolumeSlider, playerVolumeValue);
+
+stopAllButton.addEventListener("click", async () => {
+  if (!isGM) return;
+  try {
+    await OBR.broadcast.sendMessage(CHANNEL, { type: "stop" }, { destination: "ALL" });
+    say("Todos os sons foram interrompidos.");
+  } catch {
+    say("Não foi possível enviar o comando para a sala.", true);
   }
 });
 
